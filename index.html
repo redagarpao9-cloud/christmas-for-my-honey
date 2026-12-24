@@ -656,10 +656,12 @@ function beginExperience() {
   document.getElementById('intro').classList.add('hide');
   song.play().then(() => {
     document.getElementById('musicStatus').textContent = 'Now playing ♡';
-    document.getElementById('musicToggle').textContent = 'Ⅱ';
-  }).catch(() => {
-    document.getElementById('musicStatus').textContent = 'Tap ♫ to play';
-  });
+    document.getElementById('musicToggle').textContent = 
+    '}).catch((error) => {
+  console.error('Music playback error:', error);
+  document.getElementById('musicStatus').textContent =
+    'Playback error: ' + error.name;
+});
   makeHearts();
 }
 
