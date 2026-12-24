@@ -648,7 +648,10 @@ footer .script { font-size:43px; }
 <script>
 const song = document.getElementById('song');
 const modal = document.getElementById('modal');
-
+song.addEventListener('error', () => {
+  document.getElementById('musicStatus').textContent =
+    'Music file error: ' + song.error.code;
+});
 function beginExperience() {
   document.getElementById('intro').classList.add('hide');
   song.play().then(() => {
